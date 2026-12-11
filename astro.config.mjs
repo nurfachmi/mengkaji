@@ -1,11 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Untuk GitHub Pages project site, biarkan base "/mengkaji".
-// Kalau memakai domain sendiri, jalankan build dengan BASE_PATH="/" dan
-// sesuaikan SITE ke domain tersebut.
-const site = process.env.SITE ?? 'https://username.github.io';
-const base = process.env.BASE_PATH ?? '/mengkaji';
+// Situs produksi memakai custom domain di root.
+// Nilai ini bisa ditimpa lewat environment SITE / BASE_PATH saat build.
+const site = process.env.SITE ?? 'https://mengkaji.my.id';
+const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site,

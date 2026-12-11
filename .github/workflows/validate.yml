@@ -20,9 +20,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     env:
-      SITE: https://example.github.io
-      BASE_PATH: /mengkaji
-      PUBLIC_REPO_URL: https://github.com/example/mengkaji
+      SITE: https://mengkaji.my.id
+      BASE_PATH: /
+      PUBLIC_REPO_URL: https://github.com/nurfachmi/mengkaji
     steps:
       - name: Checkout
         uses: actions/checkout@v4

@@ -30,10 +30,11 @@ npm ci
 npm run dev
 ```
 
-Buka `http://localhost:4321/mengkaji/`.
+Buka `http://localhost:4321/`.
 
-> Base path default adalah `/mengkaji`. Kalau ingin menjalankan di root,
-> gunakan `BASE_PATH=/ npm run dev`.
+> Situs produksi memakai custom domain di root (`BASE_PATH=/`). Kalau ingin
+> menguji sebagai project page, jalankan `BASE_PATH=/mengkaji npm run dev`
+> lalu buka `http://localhost:4321/mengkaji/`.
 
 ## Perintah
 
@@ -94,33 +95,41 @@ public/                    aset statis, favicon, OG image
 4. Push ke branch utama (`main` atau `master`). Workflow
    `Deploy ke GitHub Pages` akan berjalan otomatis.
 
+Situs ini memakai custom domain **`https://mengkaji.my.id`** di root. Workflow
+memakai nilai default:
+
+```text
+SITE=https://mengkaji.my.id
+BASE_PATH=/
+```
+
+Keduanya bisa ditimpa lewat **repository variables** `SITE` dan `BASE_PATH` di
+**Settings → Secrets and variables → Actions → Variables**.
+
 Saat deploy lewat Actions, `PUBLIC_REPO_URL` diisi otomatis dari repositori,
 jadi tautan GitHub di footer dan halaman kontribusi menunjuk ke repositori yang
 benar. Untuk pengembangan lokal, fallback ada di
 [`src/lib/site.ts`](src/lib/site.ts) dan bisa disesuaikan.
 
-Untuk repositori biasa, situs tersedia di:
+### DNS custom domain
 
-```text
-https://USERNAME.github.io/NAMA-REPO/
-```
+Arahkan domain ke GitHub Pages:
 
-Workflow otomatis memakai `BASE_PATH=/NAMA-REPO`. Kalau repositori bernama
-`USERNAME.github.io`, base otomatis menjadi `/`.
+- Apex `mengkaji.my.id` → empat A record:
+  - `185.199.108.153`
+  - `185.199.109.153`
+  - `185.199.110.153`
+  - `185.199.111.153`
+- `www` → CNAME ke `nurfachmi.github.io`
 
-### Domain sendiri
+Lalu isi **Settings → Pages → Custom domain** dengan `mengkaji.my.id` dan
+aktifkan **Enforce HTTPS** setelah sertifikat siap.
 
-Atur dua **repository variables** di **Settings → Secrets and variables →
-Actions → Variables**:
+> Kalau memakai Cloudflare, pastikan mode SSL-nya kompatibel dengan GitHub
+> Pages dan jangan mengaktifkan proxy yang memblokir verifikasi domain.
 
-| Variable | Contoh |
-| --- | --- |
-| `SITE` | `https://mengkaji.example.com` |
-| `BASE_PATH` | `/` |
-
-Lalu atur domain di **Settings → Pages → Custom domain**. Jangan lupa
-menambahkan file `CNAME` atau mengikuti petunjuk GitHub untuk verifikasi
-domain.
+Untuk fork atau repo lain, sesuaikan fallback `SITE`/`BASE_PATH` di
+`.github/workflows/deploy.yml` atau isi repository variables.
 
 ## Keamanan dan privasi
 
