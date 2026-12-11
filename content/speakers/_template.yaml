@@ -1,0 +1,82 @@
+# ============================================================
+# TEMPLATE DATA PENCERAMAH
+# ============================================================
+# Cara pakai:
+# 1. Salin file ini menjadi nama-penceramah.yaml
+#    Contoh: ustadz-ahmad-fauzi.yaml
+# 2. Nama file harus huruf kecil, angka, dan tanda hubung (-) saja.
+#    Nama file menjadi alamat halaman: /ustadz/nama-penceramah
+# 3. Isi data di bawah, lalu hapus komentar yang tidak perlu.
+# 4. Ajukan Pull Request. Pemeriksaan otomatis akan memberi tahu
+#    kalau ada kolom yang salah.
+#
+# Kolom bertanda (wajib) harus diisi.
+# ============================================================
+
+# (wajib) Nama lengkap yang ditampilkan di situs.
+name: Ustadz Contoh Nama
+
+# (opsional) Nama lain untuk membantu pencarian.
+aliases: [Nama Panggilan, Singkatan]
+
+# (opsional) Foto persegi, simpan di public/images/speakers/.
+# Contoh: /images/speakers/nama-penceramah.jpg
+# Kalau dikosongkan, situs menampilkan inisial nama.
+photo: /images/speakers/nama-penceramah.jpg
+
+# (opsional) Deskripsi singkat, 1-3 kalimat.
+bio: >-
+  Penjelasan singkat tentang penceramah, bidang kajian, atau latar belakang
+  yang relevan.
+
+# (opsional) Tautan resmi. Hanya kolom di bawah ini yang dikenali.
+links:
+  youtube: https://www.youtube.com/@nama-channel
+  instagram: https://www.instagram.com/nama-akun
+  website: https://contoh.com
+
+# ============================================================
+# DAFTAR VIDEO
+# ============================================================
+# Kelompokkan video berdasarkan tema.
+# Kunci tema HARUS sudah terdaftar di content/themes.yaml.
+# Contoh kunci: tauhid, fikih, tafsir, hadis, akhlak, sirah,
+# keluarga, dakwah, doa-dzikir.
+#
+# Setiap video minimal punya `title` dan `youtube`.
+# Link YouTube boleh dalam bentuk:
+#   - https://youtu.be/XXXXXXXXXXX
+#   - https://www.youtube.com/watch?v=XXXXXXXXXXX
+#   - https://www.youtube.com/live/XXXXXXXXXXX
+#   - atau ID video saja: XXXXXXXXXXX
+#
+# Tanggal memakai format TAHUN-BULAN-TANGGAL, contoh 2025-03-17.
+# Durasi memakai format MENIT:DETIK atau JAM:MENIT:DETIK.
+# ============================================================
+
+themes:
+  tauhid:
+    - title: "Judul kajian yang jelas dan tidak berlebihan"
+      youtube: https://youtu.be/XXXXXXXXXXX
+      date: 2025-03-17
+      duration: "1:12:40"
+      description: >-
+        Ringkasan isi kajian dalam 1-3 kalimat. Boleh dikosongkan.
+      tags: [tauhid, iman]
+      featured: false
+
+  # Tambahkan tema lain dengan pola yang sama:
+  # fikih:
+  #   - title: "..."
+  #     youtube: ...
+  #
+  # Hapus tema yang tidak dipakai.
+
+# (opsional) Video yang belum punya tema tertentu.
+# Setiap video tetap butuh title dan youtube.
+uncategorized:
+  - title: "Judul video yang belum dikategorikan"
+    youtube: https://youtu.be/YYYYYYYYYYY
+    date: 2024-11-02
+    description: >-
+      Contoh video tanya jawab atau topik campuran.

@@ -1,0 +1,57 @@
+name: Ustadzah Halimah Alaydrus
+aliases: [Halimah Alaydrus, Ustadzah Halimah]
+bio: >-
+  Pendakwah yang banyak mengisi majelis muslimah dengan pembahasan fikih,
+  akhlak, dan pembinaan hati.
+links:
+  youtube: https://www.youtube.com/@UstadzahHalimahAlaydrus
+
+themes:
+  fikih:
+    - title: "Kajian Rutin Kitab Matan Al-Ghayah wat-Taqrib"
+      youtube: https://www.youtube.com/watch?v=SxEPMfLKr_U
+      date: 2023-08-16
+      duration: "1:33:50"
+      description: >-
+        Kajian fikih dari kitab Matan Al-Ghayah wat-Taqrib, membahas bab-bab
+        ibadah dengan sistematis.
+      tags: [fikih, kitab]
+
+  akhlak:
+    - title: "Perempuan, Hati & Akhlaknya"
+      youtube: https://www.youtube.com/watch?v=ZRDlTGp1lEQ
+      date: 2023-07-04
+      duration: "2:18:12"
+      description: >-
+        Pembahasan tentang pembinaan hati dan akhlak perempuan muslimah dalam
+        kehidupan sehari-hari.
+      tags: [akhlak, muslimah]
+      featured: true
+
+    - title: "Bagaimana Adab-Adabnya Makan?"
+      youtube: https://www.youtube.com/watch?v=rVACwYP2IrA
+      date: 2024-03-07
+      duration: "54:13"
+      description: >-
+        Adab makan dan minum yang diajarkan Rasulullah ﷺ, dari niat sampai
+        kebiasaan kecil di meja makan.
+      tags: [adab, makan]
+
+    - title: "Wanita Sholehah Dulu dan Kini"
+      youtube: https://www.youtube.com/watch?v=W2dQH0P2ZrY
+      date: 2021-06-03
+      duration: "1:38:05"
+      description: >-
+        Potret perempuan saleh dalam sejarah Islam dan relevansinya bagi
+        muslimah hari ini.
+      tags: [akhlak, muslimah, sirah]
+
+uncategorized:
+  - title: "Tanya Jawab bersama Ustadzah Halimah Alaydrus"
+    youtube: https://www.youtube.com/watch?v=Shk2rL0EUrs
+    date: 2020-07-11
+    duration: "44:22"
+    description: >-
+      Sesi tanya jawab bebas bersama jamaah, mencakup berbagai persoalan
+      sehari-hari.
+    tags: [tanya-jawab]

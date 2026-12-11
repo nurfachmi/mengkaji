@@ -1,0 +1,46 @@
+name: Ustadz Firanda Andirja
+aliases: [Firanda Andirja, Ustadz Firanda]
+bio: >-
+  Penceramah dan penuntut ilmu yang banyak membahas akhlak, adab, hadis, dan
+  tafsir dengan rujukan kitab para ulama.
+links:
+  youtube: https://www.youtube.com/@FirandaAndirja
+
+themes:
+  akhlak:
+    - title: "Akhlak Mulia: Ciri Wanita Sholehah yang Jarang Diperhatikan"
+      youtube: https://www.youtube.com/watch?v=mrlhsPIawYU
+      date: 2019-06-25
+      duration: "8:26"
+      description: >-
+        Ciri-ciri akhlak mulia yang sering luput diperhatikan dalam pembinaan
+        keluarga.
+      tags: [akhlak, keluarga]
+
+    - title: "Hadis Akhlak #11: Adab terhadap Pembantu dan Karyawan"
+      youtube: https://www.youtube.com/watch?v=eIb2VULrqpE
+      date: 2021-09-02
+      duration: "50:07"
+      description: >-
+        Adab memperlakukan orang yang berada di bawah tanggungan kita,
+        berdasarkan hadis-hadis tentang akhlak.
+      tags: [akhlak, adab, hadis]
+
+    - title: "Urgensi Akhlak Mulia"
+      youtube: https://www.youtube.com/watch?v=8RZ1yFI1aa8
+      date: 2017-02-19
+      duration: "1:24:02"
+      description: >-
+        Mengapa akhlak menjadi inti dari agama dan bagaimana melatihnya dalam
+        kehidupan sehari-hari.
+      tags: [akhlak, muamalah]
+
+  hadis:
+    - title: "Kitab Al-Adab Al-Mufrad #1: Muqaddimah"
+      youtube: https://www.youtube.com/watch?v=e5sOPv0mhIU
+      date: 2022-11-17
+      duration: "47:38"
+      description: >-
+        Pengantar kajian Kitab Al-Adab Al-Mufrad karya Imam Al-Bukhari,
+        membahas kedudukan adab dalam Islam.
+      tags: [hadis, adab]

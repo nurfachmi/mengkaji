@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { title, description, href, linkLabel = 'Lihat semua' } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="section-head-copy">
+    <h2 class="section-title">{title}</h2>
+    {description && <p class="section-desc">{description}</p>}
+  </div>
+  {
+    href && (
+      <div class="section-link">
+        <a class="text-link" href={href.startsWith('http') ? href : withBase(href)}>
+          {linkLabel}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+    )
+  }
+</div>

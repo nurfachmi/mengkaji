@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Halaman tidak ditemukan"
+  description="Halaman yang kamu cari tidak tersedia."
+  noindex
+>
+  <div class="container">
+    <div class="search-hero">
+      <span class="eyebrow">404</span>
+      <h1 class="page-title" style="margin-inline: auto;">Halaman ini tidak ada.</h1>
+      <p class="page-lead" style="margin-inline: auto;">
+        Mungkin tautannya sudah berubah atau video sudah dihapus dari katalog.
+        Coba kembali ke beranda atau telusuri tema.
+      </p>
+      <div class="generator-actions" style="justify-content: center; margin-top: 1.4rem;">
+        <a class="button button--primary" href={withBase('/')}>
+          <Icon name="home" size={16} />
+          Ke beranda
+        </a>
+        <a class="button button--ghost" href={withBase('/tema/')}>
+          Jelajahi tema
+        </a>
+        <a class="button button--ghost" href={withBase('/cari/')}>
+          <Icon name="search" size={16} />
+          Cari kajian
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

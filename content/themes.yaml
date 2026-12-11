@@ -1,0 +1,53 @@
+# Daftar tema kajian.
+#
+# Kunci (contoh: tauhid) adalah slug yang dipakai di file penceramah.
+# Jangan mengubah slug yang sudah ada tanpa memperbarui file penceramah,
+# karena slug juga menjadi alamat halaman: /tema/tauhid
+#
+# `order` menentukan urutan tampil (kecil di atas).
+# `description` opsional, tampil di halaman daftar tema.
+
+tauhid:
+  name: Tauhid & Aqidah
+  order: 10
+  description: Mengenal Allah, nama dan sifat-Nya, serta dasar-dasar keimanan.
+
+fikih:
+  name: Fikih
+  order: 20
+  description: Hukum ibadah dan muamalah sehari-hari berdasarkan dalil.
+
+tafsir:
+  name: Tafsir Al-Qur'an
+  order: 30
+  description: Memahami makna ayat, asbabun nuzul, dan pelajaran dari Al-Qur'an.
+
+hadis:
+  name: Hadis
+  order: 40
+  description: Kajian hadis, sanad, dan pemahaman para ulama.
+
+akhlak:
+  name: Akhlak & Adab
+  order: 50
+  description: Membina karakter, adab sehari-hari, dan penyucian hati.
+
+sirah:
+  name: Sirah & Sejarah
+  order: 60
+  description: Perjalanan Nabi Muhammad ﷺ dan sejarah peradaban Islam.
+
+keluarga:
+  name: Keluarga & Parenting
+  order: 70
+  description: Membangun rumah tangga dan mendidik anak menurut tuntunan Islam.
+
+dakwah:
+  name: Dakwah & Pendidikan
+  order: 80
+  description: Cara menyampaikan kebaikan, mendidik, dan bergerak bersama umat.
+
+doa-dzikir:
+  name: Doa & Dzikir
+  order: 90
+  description: Doa, dzikir, dan amalan harian yang diajarkan Rasulullah ﷺ.

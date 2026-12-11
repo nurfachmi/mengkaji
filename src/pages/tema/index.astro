@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import ThemeCard from '../../components/ThemeCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { formatCount } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+const catalog = await getCatalog();
+const themes = catalog.populatedThemes;
+const lead = `${formatCount(catalog.stats.themes)} tema dari ${formatCount(catalog.stats.videos)} kajian${
+  catalog.uncategorizedTheme.videoCount > 0
+    ? `, plus ${formatCount(catalog.uncategorizedTheme.videoCount)} video yang belum bertema`
+    : ''
+}.`;
+---
+
+<BaseLayout
+  title="Tema kajian"
+  description="Jelajahi kajian berdasarkan tema: tauhid, fikih, tafsir, hadis, akhlak, sirah, keluarga, dan lainnya."
+>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Tema' },
+        ]}
+      />
+      <h1 class="page-title">Tema kajian</h1>
+      <p class="page-lead">
+        {lead} Pilih topik yang ingin didalami, lalu lihat kajian dari berbagai
+        penceramah.
+      </p>
+    </header>
+
+    {
+      themes.length > 0 ? (
+        <div class="theme-grid">
+          {themes.map((theme, index) => <ThemeCard theme={theme} index={index} />)}
+        </div>
+      ) : (
+        <EmptyState
+          title="Belum ada tema"
+          description="Tambahkan tema di content/themes.yaml lalu isi video penceramah."
+          icon="tag"
+          actionHref={withBase('/kontribusi/')}
+          actionLabel="Panduan kontribusi"
+        />
+      )
+    }
+  </div>
+</BaseLayout>

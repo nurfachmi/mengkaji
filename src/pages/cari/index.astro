@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCatalog } from '../../lib/catalog';
+import { withBase } from '../../lib/paths';
+
+const catalog = await getCatalog();
+const themes = catalog.populatedThemes.filter((theme) => !theme.isUncategorized).slice(0, 8);
+const speakers = catalog.speakers
+  .filter((speaker) => speaker.videoCount > 0)
+  .slice(0, 6);
+---
+
+<BaseLayout
+  title="Cari kajian"
+  description="Cari kajian berdasarkan judul, penceramah, tema, atau tag."
+  noindex
+>
+  <div class="container">
+    <div class="search-hero">
+      <span class="eyebrow">Pencarian</span>
+      <h1 class="page-title" style="margin-inline: auto;">Temukan kajian yang tepat.</h1>
+      <p class="page-lead" style="margin-inline: auto;">
+        Cari berdasarkan judul, nama penceramah, tema, atau topik yang dibahas.
+      </p>
+
+      <form
+        class="search-form"
+        action={withBase('/cari/')}
+        method="get"
+        role="search"
+        data-search-form
+      >
+        <Icon name="search" size={19} class="search-icon" />
+        <input
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="Contoh: tafsir, keluarga, Ustadz Adi..."
+          aria-label="Kata kunci pencarian"
+          autocomplete="off"
+          data-search-input
+        />
+        <button
+          class="button button--primary search-submit"
+          type="submit"
+          aria-label="Cari kajian"
+        >
+          Cari
+        </button>
+      </form>
+
+      <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+    </div>
+
+    <div data-search-results></div>
+
+    <section class="section" data-search-intro>
+      <div class="stack-lg" style="max-width: 880px; margin-inline: auto;">
+        <div>
+          <h2 class="section-title" style="font-size: 1.3rem;">Mulai dari tema</h2>
+          <div class="chips" style="margin-top: 0.8rem;">
+            {
+              themes.map((theme) => (
+                <a class="chip" href={withBase(theme.path)}>
+                  {theme.name}
+                  <span class="muted">{theme.videoCount}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title" style="font-size: 1.3rem;">Atau pilih penceramah</h2>
+          <div class="chips" style="margin-top: 0.8rem;">
+            {
+              speakers.map((speaker) => (
+                <a class="chip" href={withBase(speaker.path)}>
+                  {speaker.name}
+                  <span class="muted">{speaker.videoCount}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="empty-state">
+        <p class="empty-state-title">Pencarian membutuhkan JavaScript</p>
+        <p class="empty-state-desc">
+          Kamu tetap bisa menjelajah lewat halaman tema dan penceramah.
+        </p>
+        <a class="button button--soft button--small" href={withBase('/tema/')}>
+          Lihat tema
+        </a>
+      </div>
+    </noscript>
+  </div>
+
+  <script>
+    import '../../scripts/search';
+  </script>
+</BaseLayout>

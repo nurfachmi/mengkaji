@@ -1,0 +1,42 @@
+---
+import { initials } from '../lib/format';
+import { withBase } from '../lib/paths';
+import type { SpeakerSummary } from '../lib/catalog-core';
+
+interface Props {
+  speaker: SpeakerSummary;
+}
+
+const { speaker } = Astro.props;
+const themeNames = speaker.themeGroups
+  .filter((group) => !group.theme.isUncategorized)
+  .slice(0, 2)
+  .map((group) => group.theme.name)
+  .join(', ');
+---
+
+<a class="speaker-card" href={withBase(speaker.path)}>
+  <span class="avatar">
+    <span class="avatar-initials">{initials(speaker.name)}</span>
+    {speaker.photo && (
+      <img
+        src={withBase(speaker.photo)}
+        alt=""
+        loading="lazy"
+        onerror="this.remove()"
+      />
+    )}
+  </span>
+  <span class="speaker-card-copy">
+    <span class="speaker-card-name">{speaker.name}</span>
+    <span class="speaker-card-meta">
+      <span>{speaker.videoCount} kajian</span>
+      {themeNames && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{themeNames}</span>
+        </>
+      )}
+    </span>
+  </span>
+</a>

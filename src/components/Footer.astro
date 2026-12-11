@@ -1,0 +1,53 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Brand />
+        <p class="footer-desc">
+          Ruang belajar yang tenang: kumpulan kajian Islam yang tersusun
+          berdasarkan penceramah dan tema. Tanpa akun, tanpa iklan.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Jelajahi</h2>
+        <ul class="footer-links">
+          <li><a href={withBase('/ustadz/')}>Semua ustadz</a></li>
+          <li><a href={withBase('/tema/')}>Semua tema</a></li>
+          <li><a href={withBase('/cari/')}>Pencarian</a></li>
+          <li><a href={withBase('/koleksi/')}>Koleksi saya</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Tentang</h2>
+        <ul class="footer-links">
+          <li><a href={withBase('/tentang/')}>Tentang Mengkaji</a></li>
+          <li><a href={withBase('/kontribusi/')}>Cara berkontribusi</a></li>
+          <li>
+            <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
+              Repositori GitHub
+              <Icon name="external" size={13} class="inline-icon" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {SITE.name}. Dibuat untuk belajar.</p>
+      <p>
+        Data tontonan tersimpan di perangkatmu. Video disematkan dari YouTube.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { formatDateShort, initials } from '../lib/format';
+import { withBase } from '../lib/paths';
+import type { VideoRecord } from '../lib/catalog-core';
+
+interface Props {
+  video: VideoRecord;
+  eager?: boolean;
+  showDate?: boolean;
+}
+
+const { video, eager = false, showDate = true } = Astro.props;
+const href = withBase(video.path);
+const speakerHref = withBase(`/ustadz/${video.speaker.slug}/`);
+const themeHref = withBase(`/tema/${video.theme.slug}/`);
+---
+
+<article class="video-card">
+  <a
+    class="video-thumb"
+    href={href}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img
+      src={video.thumb}
+      alt=""
+      width="320"
+      height="180"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onerror={`this.onerror=null;this.src='${withBase('/placeholder-video.svg')}'`}
+    />
+    {video.duration && <span class="video-duration">{video.duration}</span>}
+  </a>
+
+  <button
+    class="watchlist-button video-save"
+    type="button"
+    data-watchlist-id={video.id}
+    data-watchlist-title={video.title}
+    aria-pressed="false"
+    aria-label={`Simpan "${video.title}" ke daftar tonton`}
+  >
+    <Icon name="bookmark" size={17} />
+  </button>
+
+  <div class="video-body">
+    <h3 class="video-title"><a href={href}>{video.title}</a></h3>
+
+    <div class="video-meta">
+      <a class="video-speaker" href={speakerHref}>
+        <span class="avatar avatar--sm">
+          <span class="avatar-initials">{initials(video.speaker.name)}</span>
+          {video.speaker.photo && (
+            <img
+              src={withBase(video.speaker.photo)}
+              alt=""
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          )}
+        </span>
+        <span>{video.speaker.name}</span>
+      </a>
+    </div>
+
+    <div class="video-footer">
+      <a class="chip chip--brand video-theme" href={themeHref}>
+        {video.theme.name}
+      </a>
+      {showDate && video.date && (
+        <span class="video-date">{formatDateShort(video.date)}</span>
+      )}
+    </div>
+  </div>
+</article>

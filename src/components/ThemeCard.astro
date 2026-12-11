@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+import type { ThemeSummary } from '../lib/catalog-core';
+
+interface Props {
+  theme: ThemeSummary;
+  index: number;
+}
+
+const { theme, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<a
+  class="theme-card"
+  href={withBase(theme.path)}
+  data-index={number}
+>
+  <span class="theme-card-name">{theme.name}</span>
+  {theme.description && <span class="theme-card-desc">{theme.description}</span>}
+  <span class="theme-card-meta">
+    {theme.videoCount} kajian
+    <Icon name="arrow-right" size={14} />
+  </span>
+</a>

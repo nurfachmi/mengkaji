@@ -1,0 +1,130 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const links = [
+  { href: withBase('/ustadz/'), label: 'Ustadz', key: 'ustadz' },
+  { href: withBase('/tema/'), label: 'Tema', key: 'tema' },
+  { href: withBase('/koleksi/'), label: 'Koleksi', key: 'koleksi' },
+];
+
+function isActive(key: string): boolean {
+  if (key === 'ustadz') return currentPath.startsWith(withBase('/ustadz'));
+  if (key === 'tema') return currentPath.startsWith(withBase('/tema'));
+  if (key === 'koleksi') return currentPath.startsWith(withBase('/koleksi'));
+  return false;
+}
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <Brand />
+
+    <nav class="nav" aria-label="Navigasi utama">
+      {
+        links.map((link) => (
+          <a
+            class="nav-link"
+            href={link.href}
+            aria-current={isActive(link.key) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        class="icon-button"
+        href={withBase('/cari/')}
+        aria-label="Cari kajian"
+        title="Cari kajian"
+        aria-current={currentPath.startsWith(withBase('/cari')) ? 'page' : undefined}
+      >
+        <Icon name="search" size={19} />
+      </a>
+
+      <a
+        class="icon-button"
+        href={`${withBase('/koleksi/')}#daftar-tonton`}
+        aria-label="Daftar tonton"
+        title="Daftar tonton"
+        aria-current={isActive('koleksi') ? 'page' : undefined}
+      >
+        <Icon name="bookmark" size={19} />
+        <span class="count-badge" data-watchlist-count hidden>0</span>
+      </a>
+
+      <button
+        class="icon-button"
+        type="button"
+        data-theme-toggle
+        aria-label="Aktifkan mode gelap"
+        title="Mode gelap"
+      >
+        <Icon name="moon" size={19} class="theme-icon--moon" />
+        <Icon name="sun" size={19} class="theme-icon--sun" />
+      </button>
+
+      <button
+        class="icon-button mobile-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Buka menu navigasi"
+      >
+        <Icon name="menu" size={20} class="menu-icon--open" />
+        <Icon name="x" size={20} class="menu-icon--close" />
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    class="mobile-nav"
+    data-mobile-nav
+    aria-label="Navigasi seluler"
+    hidden
+  >
+    {
+      links.map((link) => (
+        <a
+          class="mobile-nav-link"
+          href={link.href}
+          aria-current={isActive(link.key) ? 'page' : undefined}
+        >
+          {link.label}
+          <Icon name="chevron-right" size={17} />
+        </a>
+      ))
+    }
+    <a
+      class="mobile-nav-link"
+      href={withBase('/cari/')}
+      aria-current={currentPath.startsWith(withBase('/cari')) ? 'page' : undefined}
+    >
+      Cari
+      <Icon name="search" size={17} />
+    </a>
+    <a class="mobile-nav-link" href={withBase('/tentang/')}>
+      Tentang
+      <Icon name="info" size={17} />
+    </a>
+    <a class="mobile-nav-link" href={withBase('/kontribusi/')}>
+      Kontribusi
+      <Icon name="arrow-right" size={17} />
+    </a>
+    <p class="mobile-nav-note">
+      Daftar tonton dan posisi menonton tersimpan di perangkat ini.
+    </p>
+  </nav>
+</header>

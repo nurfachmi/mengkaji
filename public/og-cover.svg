@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f2e7"/>
+  <circle cx="1050" cy="80" r="330" fill="none" stroke="#b7791f" stroke-opacity=".25"/>
+  <circle cx="1050" cy="80" r="230" fill="none" stroke="#14532d" stroke-opacity=".18"/>
+  <rect x="78" y="86" width="76" height="76" rx="22" fill="#14532d"/>
+  <path d="M98 138v-25c0-1.4 1.1-2.5 2.5-2.5H116v27h-15.5c-1.4 0-2.5-1.1-2.5-2.5Z" fill="#f7f2e7"/>
+  <path d="M134 138v-25c0-1.4-1.1-2.5-2.5-2.5H116v27h15.5c1.4 0 2.5-1.1 2.5-2.5Z" fill="#f7f2e7" opacity=".78"/>
+  <path d="M116 110v28" stroke="#b7791f" stroke-width="3" stroke-linecap="round"/>
+  <text x="178" y="140" fill="#14532d" font-family="Georgia, serif" font-size="54" font-weight="600">Mengkaji</text>
+  <text x="80" y="300" fill="#1b2a22" font-family="Georgia, serif" font-size="76" font-weight="600">Ilmu yang tersusun,</text>
+  <text x="80" y="390" fill="#14532d" font-family="Georgia, serif" font-size="76" font-weight="600">kajian yang mudah ditonton.</text>
+  <text x="82" y="482" fill="#43534a" font-family="Arial, sans-serif" font-size="27">Kumpulan kajian Islam pilihan berdasarkan penceramah dan tema.</text>
+  <rect x="80" y="532" width="200" height="6" rx="3" fill="#b7791f"/>
+</svg>

@@ -1,0 +1,79 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import type { VideoRecord } from '../../lib/catalog-core';
+import { formatCount } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const catalog = await getCatalog();
+  return paginate(catalog.videos, { pageSize: 24 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<VideoRecord>;
+}
+
+const { page } = Astro.props;
+const title =
+  page.currentPage > 1
+    ? `Semua kajian — halaman ${page.currentPage}`
+    : 'Semua kajian';
+---
+
+<BaseLayout
+  title={title}
+  description="Telusuri seluruh kajian di Mengkaji, diurutkan dari yang terbaru."
+>
+  <div class="container">
+    <header class="page-head page-head--split">
+      <div>
+        <Breadcrumbs items={[{ label: 'Beranda', href: withBase('/') }, { label: 'Semua kajian' }]} />
+        <h1 class="page-title">Semua kajian</h1>
+        <p class="page-lead">
+          {formatCount(page.total)} kajian, diurutkan dari yang terbaru. Gunakan
+          pencarian atau jelajahi tema dan penceramah untuk menemukan topik
+          tertentu.
+        </p>
+      </div>
+      <a class="button button--ghost" href={withBase('/cari/')}>
+        <Icon name="search" size={17} />
+        Cari kajian
+      </a>
+    </header>
+
+    <div class="video-grid">
+      {page.data.map((video) => <VideoCard video={video} />)}
+    </div>
+
+    {
+      page.lastPage > 1 && (
+        <nav class="pagination" aria-label="Navigasi halaman">
+          {page.url.prev ? (
+            <a class="button button--ghost button--small" href={page.url.prev}>
+              <Icon name="arrow-left" size={15} />
+              Sebelumnya
+            </a>
+          ) : (
+            <span />
+          )}
+          <span class="pagination-label">
+            Halaman {page.currentPage} dari {page.lastPage}
+          </span>
+          {page.url.next ? (
+            <a class="button button--ghost button--small" href={page.url.next}>
+              Berikutnya
+              <Icon name="arrow-right" size={15} />
+            </a>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )
+    }
+  </div>
+</BaseLayout>

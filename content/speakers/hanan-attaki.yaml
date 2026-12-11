@@ -1,0 +1,48 @@
+name: Ustadz Hanan Attaki
+aliases: [Hanan Attaki]
+bio: >-
+  Penceramah yang banyak berbicara tentang iman, keluarga, dan pergulatan
+  kehidupan anak muda dengan bahasa yang dekat.
+links:
+  youtube: https://www.youtube.com/@HananAttaki
+
+themes:
+  keluarga:
+    - title: "Bagaimana Mendidik Anak Secara Islam"
+      youtube: https://www.youtube.com/watch?v=gTGGYzQV-bw
+      date: 2025-04-28
+      duration: "52:57"
+      description: >-
+        Belajar parenting dari kisah keluarga Ibrahim dan Imran, dimulai dari
+        doa dan harapan orang tua.
+      tags: [keluarga, parenting]
+      featured: true
+
+    - title: "Muhasabah Diri: Duhai Ayah dan Ibu"
+      youtube: https://www.youtube.com/watch?v=CPbf_8UItOg
+      date: 2021-08-07
+      duration: "1:14:49"
+      description: >-
+        Renungan tentang hak orang tua dan hal-hal kecil yang sering kita
+        lupakan dalam berbakti.
+      tags: [keluarga, birrul-walidain]
+
+  sirah:
+    - title: "Membaca Sejarah dengan Hati"
+      youtube: https://www.youtube.com/watch?v=RkEPN_aprbI
+      date: 2020-04-04
+      duration: "22:55"
+      description: >-
+        Cara membaca sirah nabawiyah bukan sekadar sebagai data, tetapi sebagai
+        pendidikan rasa dan akhlak.
+      tags: [sirah, akhlak]
+
+  akhlak:
+    - title: "Kalau Lagi Capek Harus Gimana?"
+      youtube: https://www.youtube.com/watch?v=OPxn6JWDvHE
+      date: 2025-11-04
+      duration: "14:26"
+      description: >-
+        Nasihat tentang lelah, batas kemampuan, dan cara menata beban hidup
+        dengan iman.
+      tags: [akhlak, motivasi]

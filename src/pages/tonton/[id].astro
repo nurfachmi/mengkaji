@@ -1,0 +1,238 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCatalog } from '../../lib/catalog';
+import type { VideoRecord } from '../../lib/catalog-core';
+import { formatDate } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+
+  return catalog.videos.map((video) => {
+    const related = catalog.videos
+      .filter(
+        (candidate) =>
+          candidate.id !== video.id &&
+          (candidate.theme.slug === video.theme.slug ||
+            candidate.speaker.slug === video.speaker.slug),
+      )
+      .slice(0, 5);
+
+    return {
+      params: { id: video.id },
+      props: { video, related },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  video: VideoRecord;
+  related: VideoRecord[];
+}
+
+const { video, related } = Astro.props;
+const description =
+  video.description ??
+  `${video.title} — kajian ${video.speaker.name} dengan tema ${video.theme.name}.`;
+
+const youtubeUrl = `https://www.youtube.com/watch?v=${video.id}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${video.id}`;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: video.title,
+  description,
+  thumbnailUrl: [video.thumbLarge, video.thumb],
+  uploadDate: video.date ? `${video.date}T00:00:00+00:00` : undefined,
+  embedUrl,
+  contentUrl: youtubeUrl,
+  ...(video.durationSeconds > 0
+    ? { duration: `PT${video.durationSeconds}S` }
+    : {}),
+  author: {
+    '@type': 'Person',
+    name: video.speaker.name,
+  },
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title={video.title}
+  description={description}
+  image={video.thumbLarge}
+  type="video.other"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: 'Beranda', href: withBase('/') },
+        { label: video.theme.name, href: withBase(video.theme.path) },
+        { label: video.title },
+      ]}
+    />
+
+    <div class="watch-layout">
+      <div>
+        <div
+          class="player"
+          data-player
+          data-video-id={video.id}
+          data-video-title={video.title}
+        >
+          <button
+            class="player-facade"
+            type="button"
+            data-player-start
+            aria-label={`Putar video: ${video.title}`}
+          >
+            <img
+              src={video.thumbLarge}
+              alt=""
+              width="1280"
+              height="720"
+              loading="eager"
+              decoding="async"
+              onerror={`this.onerror=null;this.src='${video.thumb}'`}
+            />
+            <span class="player-play">
+              <Icon name="play" size={30} />
+            </span>
+          </button>
+        </div>
+
+        <div class="resume-note" data-resume-note hidden>
+          <span>
+            Melanjutkan dari <strong data-resume-time></strong>
+          </span>
+          <div class="resume-note-actions">
+            <button
+              class="button button--ghost button--small"
+              type="button"
+              data-resume-reset
+            >
+              Mulai dari awal
+            </button>
+          </div>
+        </div>
+
+        <header class="watch-head">
+          <div class="watch-eyebrow">
+            <a class="text-link" href={withBase(`/ustadz/${video.speaker.slug}/`)}>
+              {video.speaker.name}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a class="text-link" href={withBase(video.theme.path)}>
+              {video.theme.name}
+            </a>
+          </div>
+
+          <h1 class="watch-title">{video.title}</h1>
+
+          <div class="watch-meta">
+            {video.date && <span>{formatDate(video.date)}</span>}
+            {video.duration && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{video.duration}</span>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
+            <span>Video YouTube</span>
+          </div>
+
+          <div class="watch-actions">
+            <button
+              class="watchlist-button"
+              type="button"
+              data-watchlist-id={video.id}
+              data-watchlist-title={video.title}
+              aria-pressed="false"
+              aria-label={`Simpan "${video.title}" ke daftar tonton`}
+            >
+              <Icon name="bookmark" size={18} />
+              <span data-watchlist-label>Simpan</span>
+            </button>
+
+            <a
+              class="button button--ghost button--small"
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="youtube" size={17} />
+              Tonton di YouTube
+            </a>
+          </div>
+
+          {
+            video.description && (
+              <p class="watch-description">{video.description}</p>
+            )
+          }
+
+          {
+            video.tags.length > 0 && (
+              <div class="chips" style="margin-top: 1.1rem;">
+                {video.tags.map((tag) => (
+                  <span class="chip">#{tag}</span>
+                ))}
+              </div>
+            )
+          }
+        </header>
+      </div>
+
+      <aside class="watch-sidebar" aria-label="Kajian terkait">
+        <h2 class="sidebar-title">Kajian terkait</h2>
+        {
+          related.length > 0 ? (
+            <div class="compact-list">
+              {related.map((item) => (
+                <a class="compact-video" href={withBase(item.path)}>
+                  <span class="compact-thumb">
+                    <img
+                      src={item.thumb}
+                      alt=""
+                      width="320"
+                      height="180"
+                      loading="lazy"
+                      decoding="async"
+                      onerror={`this.onerror=null;this.src='${withBase('/placeholder-video.svg')}'`}
+                    />
+                    {item.duration && (
+                      <span class="video-duration">{item.duration}</span>
+                    )}
+                  </span>
+                  <span>
+                    <span class="compact-title">{item.title}</span>
+                    <span class="compact-meta">{item.speaker.name}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="muted" style="font-size: 0.82rem;">
+              Belum ada kajian terkait.
+            </p>
+          )
+        }
+
+        <div style="margin-top: 1.5rem;">
+          <a class="text-link" href={withBase('/jelajah/')}>
+            Semua kajian
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../../scripts/player';
+  </script>
+  <script type="application/ld+json" set:html={jsonLd} />
+</BaseLayout>

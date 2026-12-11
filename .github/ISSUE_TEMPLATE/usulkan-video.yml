@@ -1,0 +1,71 @@
+name: Usulkan video
+description: Usulkan kajian baru tanpa perlu mengedit YAML.
+title: '[Usulan video] '
+labels: ['usulan-video']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah membantu merawat katalog. Isi data sebisanya; pengelola
+        akan memeriksa dan menambahkannya ke file YAML.
+
+  - type: input
+    id: judul
+    attributes:
+      label: Judul video
+      placeholder: "Contoh: Tafsir Surah Adh-Dhuha"
+    validations:
+      required: true
+
+  - type: input
+    id: penceramah
+    attributes:
+      label: Nama penceramah
+      placeholder: "Contoh: Ustadz Adi Hidayat"
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link YouTube
+      description: Tempel link video, bukan link playlist atau channel.
+      placeholder: "https://youtu.be/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      description: Pilih satu tema utama. Pilih "Belum tahu" kalau belum yakin.
+      options:
+        - Tauhid & Aqidah (tauhid)
+        - Fikih (fikih)
+        - Tafsir Al-Qur'an (tafsir)
+        - Hadis (hadis)
+        - Akhlak & Adab (akhlak)
+        - Sirah & Sejarah (sirah)
+        - Keluarga & Parenting (keluarga)
+        - Dakwah & Pendidikan (dakwah)
+        - Doa & Dzikir (doa-dzikir)
+        - Belum tahu / tanpa tema
+    validations:
+      required: true
+
+  - type: textarea
+    id: catatan
+    attributes:
+      label: Catatan tambahan
+      description: Deskripsi singkat, tanggal tayang, atau alasan video ini layak masuk.
+      placeholder: Opsional.
+
+  - type: checkboxes
+    id: konfirmasi
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Link dapat dibuka dan videonya benar-benar berisi kajian.
+          required: true
+        - label: Saya tidak mengunggah ulang video; hanya mengusulkan tautan YouTube.
+          required: true

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCatalog } from '../../lib/catalog';
+import { formatCount } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+import { SITE } from '../../lib/site';
+
+const catalog = await getCatalog();
+---
+
+<BaseLayout
+  title="Tentang"
+  description="Tentang Mengkaji, cara kerja penyimpanan lokal, dan kebijakan video YouTube."
+>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Tentang' },
+        ]}
+      />
+      <h1 class="page-title">Tentang Mengkaji</h1>
+      <p class="page-lead">
+        Katalog kajian Islam yang sederhana, tenang, dan bisa dipakai tanpa
+        akun. Fokusnya satu: membantu orang menemukan dan melanjutkan kajian
+        yang bermanfaat.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Mengkaji mengumpulkan {formatCount(catalog.stats.videos)} kajian dari {formatCount(catalog.stats.speakers)} penceramah dalam {formatCount(catalog.stats.themes)} tema.
+        Semua konten berasal dari file YAML di repositori, sehingga siapa pun
+        bisa ikut merapikan atau menambah koleksi lewat Pull Request.
+      </p>
+
+      <h2>Tanpa akun, tanpa server data pribadi</h2>
+      <p>
+        Tidak ada login, registrasi, atau profil pengguna. Daftar tonton dan
+        posisi menonton disimpan di <code>localStorage</code> browser ini
+        dengan kunci <code>mengkaji:v1</code>. Artinya:
+      </p>
+      <ul>
+        <li>Data tidak dikirim ke server mana pun.</li>
+        <li>Data hanya ada di perangkat dan browser yang kamu pakai.</li>
+        <li>Tidak tersinkron antar perangkat atau antar browser.</li>
+        <li>Menghapus data situs di browser akan menghapus koleksimu.</li>
+      </ul>
+      <p>
+        Kamu bisa menghapus semuanya kapan saja dari halaman
+        <a href={withBase('/koleksi/')}>Koleksi saya</a>.
+      </p>
+
+      <h2>Video tetap milik YouTube dan pemiliknya</h2>
+      <p>
+        Video tidak diunggah ulang ke repositori ini. Halaman kajian menyematkan
+        pemutar dari <code>youtube-nocookie.com</code>, dan gambar sampul
+        dimuat dari server gambar YouTube. Saat video diputar, kebijakan privasi
+        serta cookie YouTube berlaku. Mengkaji tidak menambahkan pelacak atau
+        iklan sendiri.
+      </p>
+
+      <h2>Bagaimana konten disusun</h2>
+      <p>
+        Data penceramah berada di <code>content/speakers/</code>. Di dalam setiap
+        file, video dikelompokkan berdasarkan tema. Tema induk didefinisikan di
+        <code>content/themes.yaml</code> agar penamaannya konsisten. Video yang
+        belum punya tema masuk ke bagian <code>uncategorized</code> dan tetap
+        bisa dicari.
+      </p>
+
+      <h2>Ingin ikut merawat?</h2>
+      <p>
+        Kontribusi terbuka untuk siapa saja. Kamu tidak perlu menguasai kode;
+        cukup mengisi YAML mengikuti template. Panduan langkah demi langkah ada
+        di <a href={withBase('/kontribusi/')}>halaman kontribusi</a>. Kalau
+        menemukan video yang sudah tidak tersedia atau data yang keliru, silakan
+        buka issue di repositori.
+      </p>
+
+      <div class="stack-sm" style="margin-top: 1.5rem;">
+        <a
+          class="button button--soft"
+          href={SITE.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={17} />
+          Buka repositori GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,46 @@
+name: Ustadz Abdul Somad
+aliases: [UAS, Abdul Somad]
+bio: >-
+  Penceramah yang banyak membahas tauhid, fikih, dan persoalan umat dengan
+  bahasa yang sederhana dan mudah diikuti.
+links:
+  youtube: https://www.youtube.com/@UstadzAbdulSomadOfficial
+
+themes:
+  tauhid:
+    - title: "FULL Kajian Tauhiid bersama Ustadz Abdul Somad"
+      youtube: https://www.youtube.com/watch?v=PTwrpSNyZb8
+      date: 2020-02-16
+      duration: "1:35:16"
+      description: >-
+        Kajian tauhid yang disampaikan di Masjid Agung Batam Center. Membahas
+        dasar-dasar keimanan dan pentingnya meneguhkan tauhid dalam kehidupan.
+      tags: [tauhid, kajian-akbar]
+      featured: true
+
+    - title: "Tauhid Mengenal Tuhan"
+      youtube: https://www.youtube.com/watch?v=xP62C5mrJwQ
+      date: 2023-10-03
+      duration: "42:06"
+      description: >-
+        Kajian subuh di Jakarta tentang mengenal Allah dan makna tauhid dalam
+        keseharian.
+      tags: [tauhid, mengenal-allah]
+
+    - title: "Kuatkan Tauhid, Allah Akan Menjagamu"
+      youtube: https://www.youtube.com/watch?v=3RAHGWbXe54
+      date: 2026-09-18
+      duration: "1:03:43"
+      description: >-
+        Bagaimana keyakinan tauhid menjadi pegangan ketika menghadapi kesulitan
+        hidup.
+      tags: [tauhid, tawakal]
+
+    - title: "Bisikkan Kalimat Tauhid di Telingaku, Nak"
+      youtube: https://www.youtube.com/watch?v=tcqX22jK9_A
+      date: 2026-04-10
+      duration: "1:02:53"
+      description: >-
+        Nasihat tentang mendidik anak dengan tauhid dan menanamkan kalimat
+        tauhid sejak dini.
+      tags: [tauhid, keluarga]

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import SpeakerCard from '../../components/SpeakerCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { formatCount } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+const catalog = await getCatalog();
+const speakers = catalog.speakers.filter((speaker) => speaker.videoCount > 0);
+---
+
+<BaseLayout
+  title="Ustadz & Ustadzah"
+  description="Daftar penceramah di Mengkaji, lengkap dengan kajian dan tema yang dibahas."
+>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Ustadz & Ustadzah' },
+        ]}
+      />
+      <h1 class="page-title">Ustadz &amp; Ustadzah</h1>
+      <p class="page-lead">
+        {formatCount(speakers.length)} penceramah dengan {formatCount(catalog.stats.videos)} kajian.
+        Pilih satu untuk melihat semua kajiannya, dikelompokkan per tema.
+      </p>
+    </header>
+
+    {
+      speakers.length > 0 ? (
+        <div class="speaker-grid">
+          {speakers.map((speaker) => <SpeakerCard speaker={speaker} />)}
+        </div>
+      ) : (
+        <EmptyState
+          title="Belum ada penceramah"
+          description="Tambahkan file penceramah pertama di folder content/speakers."
+          icon="user"
+          actionHref={withBase('/kontribusi/')}
+          actionLabel="Panduan kontribusi"
+        />
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import ThemeCard from '../components/ThemeCard.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { getCatalog } from '../lib/catalog';
+import { formatCount, pluralKajian } from '../lib/format';
+import { withBase } from '../lib/paths';
+import { SITE } from '../lib/site';
+
+const catalog = await getCatalog();
+
+const hero =
+  catalog.featured[0] ?? catalog.latest[0] ?? catalog.videos[0] ?? null;
+
+const featured = [...catalog.featured, ...catalog.latest]
+  .filter((video, index, all) => video.id !== hero?.id && all.findIndex((item) => item.id === video.id) === index)
+  .slice(0, 3);
+
+const shownOnHome = new Set([
+  ...(hero ? [hero.id] : []),
+  ...featured.map((video) => video.id),
+]);
+
+const latest = catalog.videos
+  .filter((video) => !shownOnHome.has(video.id))
+  .slice(0, 6);
+
+const themes = catalog.populatedThemes.slice(0, 6);
+const speakers = catalog.speakers.filter((speaker) => speaker.videoCount > 0).slice(0, 6);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Kajian Islam pilihan</span>
+        <h1 class="hero-title">
+          Ilmu yang <em>tersusun</em>, kajian yang mudah ditonton.
+        </h1>
+        <p class="hero-lead">
+          Telusuri kajian berdasarkan penceramah atau tema. Simpan yang ingin
+          ditonton, lalu lanjutkan dari bagian terakhir—semuanya tersimpan di
+          perangkatmu, tanpa perlu akun.
+        </p>
+
+        <form class="search-form hero-search" action={withBase('/cari/')} method="get" role="search">
+          <Icon name="search" size={19} class="search-icon" />
+          <input
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Cari tema, penceramah, atau judul kajian..."
+            aria-label="Cari kajian"
+          />
+          <button
+            class="button button--primary search-submit"
+            type="submit"
+            aria-label="Cari kajian"
+          >
+            <span>Cari</span>
+            <Icon name="arrow-right" size={16} />
+          </button>
+        </form>
+
+        <div class="hero-stats" aria-label="Ringkasan katalog">
+          <div class="stat">
+            <span class="stat-value">{formatCount(catalog.stats.videos)}</span>
+            <span class="stat-label">Kajian</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{formatCount(catalog.stats.speakers)}</span>
+            <span class="stat-label">Penceramah</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{formatCount(catalog.stats.themes)}</span>
+            <span class="stat-label">Tema</span>
+          </div>
+        </div>
+      </div>
+
+      {
+        hero ? (
+          <div class="hero-visual">
+            <a class="hero-featured" href={withBase(hero.path)}>
+              <img
+                src={hero.thumbLarge}
+                alt=""
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="async"
+                onerror={`this.onerror=null;this.src='${hero.thumb}'`}
+              />
+              <span class="hero-featured-content">
+                <span class="hero-featured-label">Pilihan</span>
+                <span class="hero-featured-title">{hero.title}</span>
+                <span class="hero-featured-meta">
+                  {hero.speaker.name} · {hero.theme.name}
+                </span>
+              </span>
+            </a>
+          </div>
+        ) : (
+          <EmptyState
+            title="Belum ada kajian"
+            description="Tambahkan video pertama lewat folder content/speakers."
+            icon="book-open"
+            actionHref={withBase('/kontribusi/')}
+            actionLabel="Panduan kontribusi"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" data-continue-section hidden>
+    <div class="container">
+      <SectionHead
+        title="Lanjutkan menonton"
+        description="Kajian yang terakhir kamu buka, siap dilanjutkan dari posisi terakhir."
+        href="/koleksi/#lanjutkan"
+        linkLabel="Buka koleksi"
+      />
+      <div class="compact-list" data-continue-list></div>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <SectionHead
+            title="Pilihan untukmu"
+            description="Kajian yang layak masuk daftar tonton lebih dulu."
+            href="/jelajah/"
+            linkLabel="Semua kajian"
+          />
+          <div class="video-grid">
+            {featured.map((video) => <VideoCard video={video} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        title="Kajian terbaru"
+        description="Tambahan terbaru dari penceramah yang ada di katalog."
+        href="/jelajah/"
+        linkLabel="Semua kajian"
+      />
+      {
+        latest.length > 0 ? (
+          <div class="video-grid">
+            {latest.map((video) => <VideoCard video={video} />)}
+          </div>
+        ) : (
+          <EmptyState
+            title="Belum ada kajian lain"
+            description="Katalog akan bertambah seiring kontribusi masuk."
+            actionHref={withBase('/kontribusi/')}
+            actionLabel="Cara berkontribusi"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        title="Jelajahi tema"
+        description="Mulai dari topik yang sedang ingin didalami."
+        href="/tema/"
+        linkLabel="Semua tema"
+      />
+      <div class="theme-grid">
+        {themes.map((theme, index) => <ThemeCard theme={theme} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        title="Kenali penceramah"
+        description="Kajian tersusun per penceramah, lengkap dengan tema yang dibahas."
+        href="/ustadz/"
+        linkLabel="Semua penceramah"
+      />
+      <div class="speaker-grid">
+        {speakers.map((speaker) => <SpeakerCard speaker={speaker} />)}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="cta-band">
+      <div class="cta-inner">
+        <div>
+          <span class="eyebrow eyebrow--light">Bersama-sama</span>
+          <h2 class="cta-title">Punya kajian yang layak dibagikan?</h2>
+          <p class="cta-desc">
+            Konten disimpan dalam file YAML sederhana. Tambahkan satu video,
+            ajukan Pull Request, dan biarkan pemeriksaan otomatis merapikannya.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button--primary" href={withBase('/kontribusi/')}>
+            Panduan kontribusi
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a
+            class="button button--ghost"
+            href={SITE.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="github" size={17} />
+            Repositori
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="container muted" style="font-size: 0.75rem;">
+    {pluralKajian(catalog.stats.videos)} dari {catalog.stats.speakers} penceramah
+    dan {catalog.stats.themes} tema.
+  </p>
+
+  <script>
+    import '../scripts/home';
+  </script>
+</BaseLayout>

@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCatalog } from '../../lib/catalog';
+import { withBase } from '../../lib/paths';
+import { SITE } from '../../lib/site';
+
+const catalog = await getCatalog();
+const themes = catalog.themes
+  .filter((theme) => !theme.isUncategorized)
+  .sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout
+  title="Kontribusi"
+  description="Panduan menambah penceramah dan video ke Mengkaji lewat file YAML dan Pull Request."
+>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Kontribusi' },
+        ]}
+      />
+      <span class="eyebrow">Terbuka untuk siapa saja</span>
+      <h1 class="page-title">Bantu merawat katalog.</h1>
+      <p class="page-lead">
+        Konten Mengkaji berbentuk file YAML sederhana. Kamu tidak perlu
+        menguasai kode—cukup mengisi data, mengajukan Pull Request, dan
+        pemeriksaan otomatis akan menunjukkan bagian yang perlu diperbaiki.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="contribution-grid">
+        <article class="contribution-step">
+          <h3>Buat file penceramah</h3>
+          <p>
+            Salin template di <code>content/speakers/_template.yaml</code>.
+            Satu penceramah satu file. Nama file menjadi alamat halaman.
+          </p>
+        </article>
+        <article class="contribution-step">
+          <h3>Isi video per tema</h3>
+          <p>
+            Letakkan video di bawah tema yang sudah terdaftar. Kalau belum ada
+            temanya, masukkan ke <code>uncategorized</code>.
+          </p>
+        </article>
+        <article class="contribution-step">
+          <h3>Ajukan Pull Request</h3>
+          <p>
+            GitHub akan menjalankan pemeriksaan YAML, link YouTube, dan
+            duplikasi. Setelah lolos dan di-merge, situs diperbarui otomatis.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2 class="section-title">Generator YAML cepat</h2>
+          <p class="section-desc">
+            Isi data di bawah untuk membuat file penceramah baru berisi satu
+            video. Salin hasilnya ke GitHub, lalu tambahkan video lain sesuai
+            pola yang sama.
+          </p>
+        </div>
+      </div>
+
+      <form
+        class="generator"
+        data-generator
+        data-repo-url={SITE.repoUrl}
+      >
+        <div class="generator-grid">
+          <div class="field">
+            <label for="gen-name">Nama penceramah</label>
+            <input id="gen-name" name="name" required placeholder="Ustadz Ahmad Fauzi" />
+          </div>
+
+          <div class="field">
+            <label for="gen-slug">Nama file</label>
+            <input id="gen-slug" name="slug" placeholder="otomatis-dari-nama.yaml" />
+            <span class="field-help">Huruf kecil dan tanda hubung. Contoh: ahmad-fauzi.yaml</span>
+          </div>
+
+          <div class="field">
+            <label for="gen-theme">Tema</label>
+            <select id="gen-theme" name="theme" required>
+              {
+                themes.map((theme) => (
+                  <option value={theme.slug}>{theme.name}</option>
+                ))
+              }
+              <option value="__uncategorized">Tanpa tema (uncategorized)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gen-title">Judul video</label>
+            <input id="gen-title" name="title" required placeholder="Judul kajian yang jelas" />
+          </div>
+
+          <div class="field field--wide">
+            <label for="gen-youtube">Link YouTube</label>
+            <input
+              id="gen-youtube"
+              name="youtube"
+              type="url"
+              required
+              placeholder="https://youtu.be/XXXXXXXXXXX"
+            />
+          </div>
+
+          <div class="field">
+            <label for="gen-date">Tanggal (opsional)</label>
+            <input id="gen-date" name="date" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="gen-duration">Durasi (opsional)</label>
+            <input id="gen-duration" name="duration" placeholder="1:12:40" />
+          </div>
+
+          <div class="field field--wide">
+            <label for="gen-desc">Deskripsi (opsional)</label>
+            <textarea id="gen-desc" name="description" rows="3" placeholder="Ringkasan isi kajian dalam 1-3 kalimat."></textarea>
+          </div>
+
+          <div class="field field--wide">
+            <label for="gen-tags">Tag (opsional)</label>
+            <input id="gen-tags" name="tags" placeholder="tauhid, iman, kajian-rutin" />
+            <span class="field-help">Pisahkan dengan koma.</span>
+          </div>
+        </div>
+
+        <div class="generator-actions">
+          <button class="button button--primary" type="submit">
+            <Icon name="sparkles" size={16} />
+            Buat YAML
+          </button>
+          <button class="button button--ghost" type="button" data-copy-yaml disabled>
+            Salin YAML
+          </button>
+          <a
+            class="button button--soft"
+            data-open-github
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <Icon name="github" size={16} />
+            Buka halaman file baru
+          </a>
+        </div>
+
+        <div class="generator-preview" data-generator-preview hidden>
+          <p class="field-help">
+            Salin isi di bawah. Di GitHub, buka folder
+            <code>content/speakers</code>, buat file baru dengan nama yang sama,
+            lalu tempel isinya.
+          </p>
+          <pre class="code-block" data-generator-output></pre>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2 class="section-title">Aturan singkat</h2>
+          <p class="section-desc">
+            Aturan ini menjaga katalog tetap rapi dan mudah dicari.
+          </p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <ul>
+          <li>
+            Satu video hanya boleh muncul sekali di seluruh situs. Pilih satu
+            tema utama; topik tambahan bisa ditulis di <code>tags</code>.
+          </li>
+          <li>
+            Link harus berupa video YouTube, bukan playlist atau channel.
+            Situs hanya menyematkan video, tidak mengunggah ulang.
+          </li>
+          <li>
+            Nama file penceramah memakai huruf kecil, angka, dan tanda hubung.
+            Nama file menjadi URL <code>/ustadz/nama-file/</code>.
+          </li>
+          <li>
+            Tanggal memakai <code>YYYY-MM-DD</code>. Durasi memakai
+            <code>MM:SS</code> atau <code>HH:MM:SS</code>.
+          </li>
+          <li>
+            Tulis judul apa adanya, tanpa huruf kapital berlebihan atau
+            clickbait. Deskripsi berupa teks biasa, bukan HTML.
+          </li>
+          <li>
+            Tema baru ditambahkan di <code>content/themes.yaml</code> pada Pull
+            Request yang sama.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2 class="section-title">Contoh struktur file</h2>
+          <p class="section-desc">
+            Ini bentuk minimal yang diterima. Kolom bertanda opsional boleh
+            dihilangkan.
+          </p>
+        </div>
+      </div>
+
+      <pre class="code-block"><code>name: Ustadz Contoh Nama
+aliases: [Nama Panggilan]
+bio: >-
+  Ringkasan singkat tentang penceramah.
+
+themes:
+  tauhid:
+    - title: "Judul kajian"
+      youtube: https://youtu.be/XXXXXXXXXXX
+      date: 2025-03-17
+      duration: "1:12:40"
+      description: >-
+        Ringkasan isi kajian.
+      tags: [tauhid, iman]
+
+uncategorized:
+  - title: "Video yang belum punya tema"
+    youtube: https://youtu.be/YYYYYYYYYYY</code></pre>
+
+      <div class="generator-actions" style="margin-top: 1rem;">
+        <a
+          class="button button--primary"
+          href={`${SITE.repoUrl}/new/main/content/speakers`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={16} />
+          Tambah file di GitHub
+        </a>
+        <a
+          class="button button--ghost"
+          href={`${SITE.repoUrl}/blob/main/content/speakers/_template.yaml`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lihat template lengkap
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../../scripts/contribution';
+  </script>
+</BaseLayout>

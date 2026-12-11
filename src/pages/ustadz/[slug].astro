@@ -1,0 +1,181 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import type { SpeakerSummary } from '../../lib/catalog-core';
+import { formatCount, initials } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+
+  return catalog.speakers.map((speaker) => ({
+    params: { slug: speaker.slug },
+    props: { speaker },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  speaker: SpeakerSummary;
+}
+
+const { speaker } = Astro.props;
+const description =
+  speaker.bio ??
+  `Kumpulan ${speaker.videoCount} kajian ${speaker.name} berdasarkan tema.`;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: speaker.name,
+  description,
+  url: new URL(withBase(speaker.path), Astro.site ?? Astro.url.origin).href,
+  ...(speaker.photo
+    ? {
+        image: new URL(withBase(speaker.photo), Astro.site ?? Astro.url.origin)
+          .href,
+      }
+    : {}),
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title={speaker.name} description={description} image={speaker.photo}>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Ustadz & Ustadzah', href: withBase('/ustadz/') },
+          { label: speaker.name },
+        ]}
+      />
+
+      <div class="profile-head">
+        <span class="avatar avatar--lg">
+          <span class="avatar-initials">{initials(speaker.name)}</span>
+          {speaker.photo && (
+            <img
+              src={withBase(speaker.photo)}
+              alt={`Foto ${speaker.name}`}
+              onerror="this.remove()"
+            />
+          )}
+        </span>
+
+        <div class="profile-copy">
+          <h1 class="profile-name">{speaker.name}</h1>
+          {speaker.bio && <p class="profile-bio">{speaker.bio}</p>}
+
+          <div class="profile-meta">
+            <span>{formatCount(speaker.videoCount)} kajian</span>
+            <span aria-hidden="true">·</span>
+            <span>{speaker.themeGroups.length} tema</span>
+            {
+              speaker.aliases.length > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>Dikenal juga sebagai {speaker.aliases.join(', ')}</span>
+                </>
+              )
+            }
+          </div>
+
+          {
+            speaker.links && (
+              <div class="profile-links">
+                {speaker.links.youtube && (
+                  <a
+                    class="chip"
+                    href={speaker.links.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="youtube" size={14} />
+                    YouTube
+                  </a>
+                )}
+                {speaker.links.instagram && (
+                  <a
+                    class="chip"
+                    href={speaker.links.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="instagram" size={14} />
+                    Instagram
+                  </a>
+                )}
+                {speaker.links.website && (
+                  <a
+                    class="chip"
+                    href={speaker.links.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="globe" size={14} />
+                    Situs resmi
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        speaker.themeGroups.length > 0 && (
+          <nav class="theme-nav" aria-label="Tema kajian">
+            {speaker.themeGroups.map((group) => (
+              <a class="chip" href={`#tema-${group.theme.slug}`}>
+                {group.theme.name}
+                <span class="muted">{group.videos.length}</span>
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </header>
+
+    {
+      speaker.themeGroups.length > 0 ? (
+        speaker.themeGroups.map((group) => (
+          <section class="theme-section" id={`tema-${group.theme.slug}`}>
+            <div class="theme-section-head">
+              <h2 class="theme-section-title">{group.theme.name}</h2>
+              <div class="theme-section-count">
+                {group.videos.length} kajian ·{' '}
+                <a class="text-link" href={withBase(group.theme.path)}>
+                  Lihat tema
+                </a>
+              </div>
+            </div>
+            <div class="video-grid">
+              {group.videos.map((video) => <VideoCard video={video} />)}
+            </div>
+          </section>
+        ))
+      ) : (
+        <EmptyState
+          title="Belum ada kajian"
+          description="Video untuk penceramah ini belum ditambahkan."
+          icon="book-open"
+          actionHref={withBase('/kontribusi/')}
+          actionLabel="Cara berkontribusi"
+        />
+      )
+    }
+
+    <div style="margin-top: 2.5rem;">
+      <a class="text-link" href={withBase('/ustadz/')}>
+        <Icon name="arrow-left" size={15} />
+        Semua penceramah
+      </a>
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={jsonLd} />
+</BaseLayout>

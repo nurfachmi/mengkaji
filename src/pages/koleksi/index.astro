@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<BaseLayout
+  title="Koleksi saya"
+  description="Daftar tonton dan riwayat menonton yang tersimpan di perangkatmu."
+  noindex
+>
+  <div class="container">
+    <header class="page-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: withBase('/') },
+          { label: 'Koleksi saya' },
+        ]}
+      />
+      <h1 class="page-title">Koleksi saya</h1>
+      <p class="page-lead">
+        Daftar tonton dan posisi menonton terakhir. Semua data disimpan di
+        perangkat ini, bukan di server.
+      </p>
+    </header>
+
+    <div class="library-toolbar">
+      <div class="tabs" role="tablist" aria-label="Bagian koleksi">
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-continue"
+          data-lib-tab="continue"
+          aria-selected="true"
+          aria-controls="panel-continue"
+        >
+          <Icon name="play" size={14} />
+          Lanjutkan
+          <span class="tab-count" data-lib-count="continue">0</span>
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-watchlist"
+          data-lib-tab="watchlist"
+          aria-selected="false"
+          aria-controls="panel-watchlist"
+          tabindex="-1"
+        >
+          <Icon name="bookmark" size={14} />
+          Daftar tonton
+          <span class="tab-count" data-lib-count="watchlist">0</span>
+        </button>
+      </div>
+
+      <button
+        class="button button--ghost button--small"
+        type="button"
+        data-clear-library
+        hidden
+      >
+        <Icon name="trash" size={15} />
+        Hapus semua data
+      </button>
+    </div>
+
+    <section
+      id="panel-continue"
+      role="tabpanel"
+      aria-labelledby="tab-continue"
+      data-lib-panel="continue"
+    >
+      <div class="library-list" data-lib-list="continue"></div>
+      <div data-lib-empty="continue" hidden></div>
+    </section>
+
+    <section
+      id="panel-watchlist"
+      role="tabpanel"
+      aria-labelledby="tab-watchlist"
+      data-lib-panel="watchlist"
+      hidden
+    >
+      <div class="library-list" data-lib-list="watchlist"></div>
+      <div data-lib-empty="watchlist" hidden></div>
+    </section>
+
+    <noscript>
+      <div class="empty-state" style="margin-top: 1.5rem;">
+        <p class="empty-state-title">Fitur koleksi membutuhkan JavaScript</p>
+        <p class="empty-state-desc">
+          Aktifkan JavaScript untuk membaca daftar tonton dan riwayat dari
+          penyimpanan perangkatmu.
+        </p>
+      </div>
+    </noscript>
+
+    <p class="muted" style="margin-top: 1.5rem; font-size: 0.78rem;">
+      Koleksi bersifat lokal: tidak tersinkron antar perangkat. Menghapus data
+      situs di browser juga akan menghapus koleksi ini.
+    </p>
+  </div>
+
+  <script>
+    import '../../scripts/library-page';
+  </script>
+</BaseLayout>

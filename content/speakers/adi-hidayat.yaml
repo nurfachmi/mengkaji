@@ -1,0 +1,66 @@
+name: Ustadz Adi Hidayat
+aliases: [UAH, Adi Hidayat]
+bio: >-
+  Penceramah yang fokus pada kajian Al-Qur'an, hadis, dan tuntunan ibadah
+  dengan penjelasan yang runtut.
+links:
+  youtube: https://www.youtube.com/@AdiHidayatOfficial
+
+themes:
+  tafsir:
+    - title: "Tafsir Surah Adh-Dhuha"
+      youtube: https://www.youtube.com/watch?v=W7wZStf3iiE
+      date: 2024-06-06
+      duration: "59:09"
+      description: >-
+        Kajian tafsir Surah Adh-Dhuha yang membahas makna ayat, konteks
+        turunnya, dan hikmah yang bisa diamalkan.
+      tags: [tafsir, adh-dhuha]
+      featured: true
+
+    - title: "Tafsir Surah Al-Fatihah (bagian 7)"
+      youtube: https://www.youtube.com/watch?v=FnlERKfl5h4
+      date: 2019-10-03
+      duration: "2:38:18"
+      description: >-
+        Pembahasan lanjutan tafsir Surah Al-Fatihah, surah yang selalu dibaca
+        dalam shalat.
+      tags: [tafsir, al-fatihah]
+
+    - title: "Tafsir Surah Al-'Alaq ayat 1-5"
+      youtube: https://www.youtube.com/watch?v=vrdYQYo-dhM
+      date: 2024-03-31
+      duration: "1:00:28"
+      description: >-
+        Kajian bakda subuh tentang wahyu pertama dan pesan pentingnya bagi
+        pencari ilmu.
+      tags: [tafsir, al-alaq]
+
+  hadis:
+    - title: "40 Hadis Pokok dalam Islam"
+      youtube: https://www.youtube.com/watch?v=M98MxIs-cn4
+      date: 2025-01-25
+      duration: "52:47"
+      description: >-
+        Penjelasan hadis-hadis pokok yang menjadi landasan penting dalam
+        beragama.
+      tags: [hadis, pokok-ajaran]
+
+  doa-dzikir:
+    - title: "5 Dzikir yang Dianjurkan di Sepanjang Bulan Ramadhan"
+      youtube: https://www.youtube.com/watch?v=xKFqleNVcEg
+      date: 2026-02-18
+      duration: "29:28"
+      description: >-
+        Lima bentuk dzikir yang bisa dijadikan rutinitas, terutama di bulan
+        Ramadhan.
+      tags: [dzikir, ramadhan]
+
+    - title: "Amalan Spesial Mempercepat Terkabulnya Doa"
+      youtube: https://www.youtube.com/watch?v=0OsdqXlSvjU
+      date: 2024-01-10
+      duration: "7:07"
+      description: >-
+        Adab dan amalan yang disebutkan dalam dalil berkaitan dengan
+        terkabulnya doa.
+      tags: [doa, adab-doa]
