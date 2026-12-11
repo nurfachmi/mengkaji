@@ -40,6 +40,21 @@ const description =
 
 const youtubeUrl = `https://www.youtube.com/watch?v=${video.id}`;
 const embedUrl = `https://www.youtube-nocookie.com/embed/${video.id}`;
+const breadcrumbItems = [
+  { label: 'Beranda', href: withBase('/') },
+  { label: video.theme.name, href: withBase(video.theme.path) },
+  ...(video.subtopic
+    ? [
+        {
+          label: video.subtopic.name,
+          href: withBase(
+            `${video.theme.path}#subtopic-${video.subtopic.slug}`,
+          ),
+        },
+      ]
+    : []),
+  { label: video.title },
+];
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -67,13 +82,7 @@ const jsonLd = JSON.stringify({
   type="video.other"
 >
   <div class="container">
-    <Breadcrumbs
-      items={[
-        { label: 'Beranda', href: withBase('/') },
-        { label: video.theme.name, href: withBase(video.theme.path) },
-        { label: video.title },
-      ]}
-    />
+    <Breadcrumbs items={breadcrumbItems} />
 
     <div class="watch-layout">
       <div>

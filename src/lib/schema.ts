@@ -81,6 +81,14 @@ export const durationSchema = z
     message: 'Gunakan format MM:SS atau HH:MM:SS, contoh 42:06 atau 1:12:40.',
   });
 
+const subtopicSlugSchema = z
+  .string()
+  .trim()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    message:
+      'Gunakan slug subtema huruf kecil dan tanda hubung, contoh adh-dhuha.',
+  });
+
 export const videoSchema = z
   .object({
     title: z.string().trim().min(3, 'Judul minimal 3 karakter.'),
@@ -89,7 +97,16 @@ export const videoSchema = z
     duration: durationSchema.optional(),
     description: z.string().trim().optional(),
     tags: z.array(z.string().trim().min(1)).default([]),
+    subtopic: subtopicSlugSchema.optional(),
     featured: z.boolean().default(false),
+  })
+  .strict();
+
+export const subtopicSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Nama subtema minimal 2 karakter.'),
+    description: z.string().trim().optional(),
+    order: z.number().int().nonnegative().default(100),
   })
   .strict();
 
@@ -130,9 +147,11 @@ export const themeSchema = z
     name: z.string().trim().min(2, 'Nama tema minimal 2 karakter.'),
     description: z.string().trim().optional(),
     order: z.number().int().nonnegative().default(100),
+    subtopics: z.record(z.string(), subtopicSchema).default({}),
   })
   .strict();
 
 export type SpeakerData = z.infer<typeof speakerSchema>;
 export type ThemeData = z.infer<typeof themeSchema>;
+export type SubtopicData = z.infer<typeof subtopicSchema>;
 export type VideoData = z.infer<typeof videoSchema>;

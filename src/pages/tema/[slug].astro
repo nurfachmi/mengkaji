@@ -29,6 +29,10 @@ const description =
   `Kumpulan ${theme.videoCount} kajian dengan tema ${theme.name}.`;
 
 const speakers = [...new Map(theme.videos.map((video) => [video.speaker.slug, video.speaker])).values()];
+const subtopicGroups = theme.subtopics.filter((subtopic) => subtopic.videoCount > 0);
+const hasSubtopics = subtopicGroups.length > 0;
+const leftover = theme.unassignedVideos;
+const showLeftover = hasSubtopics && leftover.length > 0;
 ---
 
 <BaseLayout title={theme.name} description={description}>
@@ -62,14 +66,79 @@ const speakers = [...new Map(theme.videos.map((video) => [video.speaker.slug, vi
           </div>
         )
       }
+
+      {
+        hasSubtopics && (
+          <nav class="subtopic-nav" aria-label="Subtema">
+            {subtopicGroups.map((subtopic) => (
+              <a class="chip" href={`#subtopic-${subtopic.slug}`}>
+                {subtopic.name}
+                <span class="muted">{subtopic.videoCount}</span>
+              </a>
+            ))}
+            {showLeftover && (
+              <a class="chip" href="#subtopic-lainnya">
+                Lainnya
+                <span class="muted">{leftover.length}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
     </header>
 
     {
       theme.videos.length > 0 ? (
         <>
-          <div class="video-grid">
-            {theme.videos.map((video) => <VideoCard video={video} />)}
-          </div>
+          {hasSubtopics ? (
+            <>
+              {subtopicGroups.map((subtopic) => (
+                <section
+                  class="subtopic-section"
+                  id={`subtopic-${subtopic.slug}`}
+                >
+                  <div class="subtopic-head">
+                    <div>
+                      <h2 class="subtopic-title">{subtopic.name}</h2>
+                      {subtopic.description && (
+                        <p class="subtopic-desc">{subtopic.description}</p>
+                      )}
+                    </div>
+                    <span class="subtopic-count">
+                      {formatCount(subtopic.videoCount)} kajian
+                    </span>
+                  </div>
+                  <div class="video-grid">
+                    {subtopic.videos.map((video) => <VideoCard video={video} />)}
+                  </div>
+                </section>
+              ))}
+
+              {showLeftover && (
+                <section class="subtopic-section" id="subtopic-lainnya">
+                  <div class="subtopic-head">
+                    <div>
+                      <h2 class="subtopic-title">Lainnya</h2>
+                      <p class="subtopic-desc">
+                        Kajian di tema ini yang belum punya subtema.
+                      </p>
+                    </div>
+                    <span class="subtopic-count">
+                      {formatCount(leftover.length)} kajian
+                    </span>
+                  </div>
+                  <div class="video-grid">
+                    {leftover.map((video) => <VideoCard video={video} />)}
+                  </div>
+                </section>
+              )}
+            </>
+          ) : (
+            <div class="video-grid">
+              {theme.videos.map((video) => <VideoCard video={video} />)}
+            </div>
+          )}
+
           <div style="margin-top: 2.5rem;">
             <a class="text-link" href={withBase('/tema/')}>
               <Icon name="arrow-left" size={15} />

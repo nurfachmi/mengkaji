@@ -5,6 +5,7 @@ Kumpulan kajian Islam pilihan yang tersusun berdasarkan **penceramah** dan
 `localStorage` browser.
 
 - Katalog dari file YAML yang mudah dikontribusikan.
+- Tema dan subtema opsional, misalnya Tafsir → Surah Adh-Dhuha.
 - Halaman penceramah, tema, dan pemutar video yang bisa dibagikan.
 - Daftar tonton dan lanjutkan menonton tanpa login.
 - Pencarian client-side.

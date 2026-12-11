@@ -38,6 +38,18 @@ export interface ThemeRef {
   isUncategorized: boolean;
 }
 
+export interface SubtopicRef {
+  slug: string;
+  name: string;
+  description?: string;
+  order: number;
+}
+
+export interface SubtopicSummary extends SubtopicRef {
+  videoCount: number;
+  videos: VideoRecord[];
+}
+
 export interface VideoRecord {
   id: string;
   title: string;
@@ -49,6 +61,7 @@ export interface VideoRecord {
   featured: boolean;
   speaker: SpeakerRef;
   theme: ThemeRef;
+  subtopic: SubtopicRef | null;
   path: string;
   thumb: string;
   thumbLarge: string;
@@ -83,6 +96,8 @@ export interface ThemeSummary {
   path: string;
   videoCount: number;
   videos: VideoRecord[];
+  subtopics: SubtopicSummary[];
+  unassignedVideos: VideoRecord[];
   speakerCount: number;
 }
 
@@ -133,6 +148,7 @@ function makeVideo(
   video: SpeakerData['uncategorized'][number],
   speaker: SpeakerRef,
   theme: ThemeRef,
+  subtopic: SubtopicRef | null,
   order: number,
 ): VideoRecord {
   return {
@@ -146,6 +162,7 @@ function makeVideo(
     featured: video.featured,
     speaker,
     theme,
+    subtopic,
     path: `/tonton/${video.youtube}/`,
     thumb: thumbnail(video.youtube, 'mq'),
     thumbLarge: thumbnail(video.youtube, 'maxres'),
@@ -187,6 +204,32 @@ export function buildCatalog(
       continue;
     }
 
+    const subtopics: SubtopicSummary[] = [];
+
+    for (const [subtopicSlug, subtopic] of Object.entries(
+      source.data.subtopics,
+    )) {
+      if (!SLUG_PATTERN.test(subtopicSlug)) {
+        issues.push(
+          `Tema "${source.id}" -> subtema "${subtopicSlug}": nama subtema tidak valid. Gunakan huruf kecil, angka, dan tanda hubung.`,
+        );
+        continue;
+      }
+
+      subtopics.push({
+        slug: subtopicSlug,
+        name: subtopic.name,
+        description: subtopic.description,
+        order: subtopic.order,
+        videoCount: 0,
+        videos: [],
+      });
+    }
+
+    subtopics.sort(
+      (a, b) => a.order - b.order || a.name.localeCompare(b.name, 'id-ID'),
+    );
+
     themeMap.set(source.id, {
       slug: source.id,
       name: source.data.name,
@@ -196,6 +239,8 @@ export function buildCatalog(
       path: `/tema/${source.id}/`,
       videoCount: 0,
       videos: [],
+      subtopics,
+      unassignedVideos: [],
       speakerCount: 0,
     });
   }
@@ -210,6 +255,8 @@ export function buildCatalog(
     path: `/tema/${UNCATEGORIZED_SLUG}/`,
     videoCount: 0,
     videos: [],
+    subtopics: [],
+    unassignedVideos: [],
     speakerCount: 0,
   };
 
@@ -298,6 +345,9 @@ export function buildCatalog(
 
     for (const placement of placements) {
       const records: VideoRecord[] = [];
+      const subtopicMap = new Map(
+        placement.theme.subtopics.map((subtopic) => [subtopic.slug, subtopic]),
+      );
 
       placement.videos.forEach((video, index) => {
         const location = videoLocation(
@@ -323,7 +373,42 @@ export function buildCatalog(
           return;
         }
 
-        const record = makeVideo(video, speakerRef, placement.theme, runningOrder);
+        let subtopic: SubtopicSummary | undefined;
+
+        if (video.subtopic) {
+          if (placement.theme.isUncategorized) {
+            issues.push(
+              `${location}: video "uncategorized" tidak bisa memakai subtema. Pilih tema terlebih dahulu.`,
+            );
+            return;
+          }
+
+          subtopic = subtopicMap.get(video.subtopic);
+
+          if (!subtopic) {
+            issues.push(
+              `${location}: subtema "${video.subtopic}" belum terdaftar di tema "${placement.themeKey}". Tambahkan subtema tersebut ke content/themes.yaml.`,
+            );
+            return;
+          }
+        }
+
+        const subtopicRef: SubtopicRef | null = subtopic
+          ? {
+              slug: subtopic.slug,
+              name: subtopic.name,
+              description: subtopic.description,
+              order: subtopic.order,
+            }
+          : null;
+
+        const record = makeVideo(
+          video,
+          speakerRef,
+          placement.theme,
+          subtopicRef,
+          runningOrder,
+        );
         runningOrder += 1;
 
         videoLocations.set(video.youtube, location);
@@ -333,6 +418,13 @@ export function buildCatalog(
         placement.theme.videoCount += 1;
         speaker.videos.push(record);
         speaker.videoCount += 1;
+
+        if (subtopic) {
+          subtopic.videos.push(record);
+          subtopic.videoCount += 1;
+        } else {
+          placement.theme.unassignedVideos.push(record);
+        }
       });
 
       if (records.length > 0) {
@@ -364,9 +456,15 @@ export function buildCatalog(
 
   for (const theme of themes) {
     theme.videos.sort(byNewest);
+    theme.unassignedVideos.sort(byNewest);
     theme.videoCount = theme.videos.length;
     theme.speakerCount = new Set(theme.videos.map((video) => video.speaker.slug))
       .size;
+
+    for (const subtopic of theme.subtopics) {
+      subtopic.videos.sort(byNewest);
+      subtopic.videoCount = subtopic.videos.length;
+    }
   }
 
   const populatedThemes = themes.filter((theme) => theme.videoCount > 0);

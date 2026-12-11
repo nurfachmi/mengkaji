@@ -10,6 +10,7 @@ themes:
   sirah:
     - title: "Pilar Sejarah Peradaban Islam (4)"
       youtube: https://www.youtube.com/watch?v=hzmHTMWFgAc
+      subtopic: sejarah-peradaban
       date: 2015-05-13
       duration: "18:53"
       description: >-
@@ -19,6 +20,7 @@ themes:
 
     - title: "Kisah sebagai Kurikulum Pendidikan Rasulullah (3/3)"
       youtube: https://www.youtube.com/watch?v=39c4eNp1OXg
+      subtopic: pendidikan-rasulullah
       date: 2015-09-22
       duration: "23:33"
       description: >-
@@ -29,6 +31,7 @@ themes:
   keluarga:
     - title: "Tips Sekeluarga ke Surga ala Rasulullah (Part 1)"
       youtube: https://www.youtube.com/watch?v=cxUJ6ojWXoc
+      subtopic: parenting
       date: 2021-05-28
       duration: "22:48"
       description: >-

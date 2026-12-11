@@ -8,8 +8,13 @@ import {
 } from './catalog-core';
 import { speakerSchema, themeSchema } from './schema';
 
-function theme(id: string, name: string, order = 10): ThemeSource {
-  return { id, data: themeSchema.parse({ name, order }) };
+function theme(
+  id: string,
+  name: string,
+  order = 10,
+  subtopics: Record<string, { name: string; order?: number }> = {},
+): ThemeSource {
+  return { id, data: themeSchema.parse({ name, order, subtopics }) };
 }
 
 function speaker(
@@ -124,5 +129,86 @@ describe('buildCatalog', () => {
     expect(() =>
       buildCatalog([], [theme(UNCATEGORIZED_SLUG, 'Tanpa Tema')]),
     ).toThrow(/nama khusus/);
+  });
+
+  it('mengelompokkan video berdasarkan subtema', () => {
+    const catalog = buildCatalog(
+      [
+        speaker('adi-hidayat', {
+          name: 'Ustadz Adi Hidayat',
+          themes: {
+            tafsir: [
+              {
+                title: 'Tafsir Adh-Dhuha',
+                youtube: 'abcdefghijk',
+                subtopic: 'adh-dhuha',
+              },
+              {
+                title: 'Tafsir Al-Fatihah',
+                youtube: 'klmnopqrstu',
+                subtopic: 'al-fatihah',
+              },
+            ],
+          },
+        }),
+      ],
+      [
+        theme('tafsir', 'Tafsir', 30, {
+          'adh-dhuha': { name: 'Surah Adh-Dhuha', order: 10 },
+          'al-fatihah': { name: 'Surah Al-Fatihah', order: 20 },
+        }),
+      ],
+    );
+
+    const tafsir = catalog.byTheme.get('tafsir');
+    expect(tafsir?.subtopics.map((item) => item.slug)).toEqual([
+      'adh-dhuha',
+      'al-fatihah',
+    ]);
+    expect(tafsir?.subtopics[0]?.videoCount).toBe(1);
+    expect(tafsir?.videos[0]?.subtopic?.name).toMatch(/Surah/);
+    expect(tafsir?.unassignedVideos).toHaveLength(0);
+  });
+
+  it('menolak subtema yang belum terdaftar di temanya', () => {
+    expect(() =>
+      buildCatalog(
+        [
+          speaker('adi-hidayat', {
+            name: 'Ustadz Adi Hidayat',
+            themes: {
+              tafsir: [
+                {
+                  title: 'Tafsir Adh-Dhuha',
+                  youtube: 'abcdefghijk',
+                  subtopic: 'adh-dhuha',
+                },
+              ],
+            },
+          }),
+        ],
+        [theme('tafsir', 'Tafsir')],
+      ),
+    ).toThrow(/belum terdaftar/);
+  });
+
+  it('menolak subtema pada video uncategorized', () => {
+    expect(() =>
+      buildCatalog(
+        [
+          speaker('ustadz-a', {
+            name: 'Ustadz A',
+            uncategorized: [
+              {
+                title: 'Tanya jawab',
+                youtube: 'abcdefghijk',
+                subtopic: 'bebas',
+              },
+            ],
+          }),
+        ],
+        [],
+      ),
+    ).toThrow(/tidak bisa memakai subtema/);
   });
 });

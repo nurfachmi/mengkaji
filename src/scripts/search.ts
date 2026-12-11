@@ -16,6 +16,7 @@ interface SearchDocument {
   title: string;
   speaker: string;
   theme: string;
+  subtopic: string;
   tags: string;
   description: string;
 }
@@ -34,10 +35,16 @@ async function getIndex(): Promise<MiniSearch<SearchDocument>> {
 
   indexPromise = getVideos().then((videos) => {
     const index = new MiniSearch<SearchDocument>({
-      fields: ['title', 'speaker', 'theme', 'tags', 'description'],
+      fields: ['title', 'speaker', 'theme', 'subtopic', 'tags', 'description'],
       storeFields: ['id'],
       searchOptions: {
-        boost: { title: 4, speaker: 2.6, theme: 2.2, tags: 1.6 },
+        boost: {
+          title: 4,
+          speaker: 2.6,
+          theme: 2.2,
+          subtopic: 2.4,
+          tags: 1.6,
+        },
         prefix: true,
         fuzzy: 0.2,
       },
@@ -49,6 +56,7 @@ async function getIndex(): Promise<MiniSearch<SearchDocument>> {
         title: video.title,
         speaker: [video.speaker.name, ...video.speaker.aliases].join(' '),
         theme: video.theme.name,
+        subtopic: video.subtopic?.name ?? '',
         tags: video.tags.join(' '),
         description: video.description ?? '',
       })),
@@ -98,6 +106,11 @@ function resultMarkup(video: ClientVideo, query: string): string {
           <span>${escapeHtml(video.speaker.name)}</span>
           <span aria-hidden="true">·</span>
           <a class="chip" href="${escapeHtml(video.theme.path)}">${escapeHtml(video.theme.name)}</a>
+          ${
+            video.subtopic
+              ? `<a class="chip" href="${escapeHtml(video.theme.path)}#subtopic-${escapeHtml(video.subtopic.slug)}">${escapeHtml(video.subtopic.name)}</a>`
+              : ''
+          }
           ${video.date ? `<span>${escapeHtml(formatDateShort(video.date))}</span>` : ''}
         </div>
         ${description ? `<p class="search-result-desc">${highlight(description, query)}</p>` : ''}

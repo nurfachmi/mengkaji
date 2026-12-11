@@ -1658,6 +1658,53 @@ a.chip:hover {
   white-space: nowrap;
 }
 
+.subtopic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.subtopic-section {
+  padding-top: clamp(1.6rem, 3vw, 2.4rem);
+  scroll-margin-top: 100px;
+}
+
+.subtopic-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.subtopic-title {
+  font-size: 1.35rem;
+}
+
+.subtopic-desc {
+  max-width: 62ch;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.subtopic-count {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .subtopic-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
 @media (max-width: 700px) {
   .profile-head {
     flex-direction: column;

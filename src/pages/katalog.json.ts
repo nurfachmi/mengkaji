@@ -28,6 +28,12 @@ export const GET: APIRoute = async () => {
       slug: video.theme.slug,
       path: withBase(video.theme.path),
     },
+    subtopic: video.subtopic
+      ? {
+          name: video.subtopic.name,
+          slug: video.subtopic.slug,
+        }
+      : null,
   }));
 
   return new Response(JSON.stringify({ videos }), {

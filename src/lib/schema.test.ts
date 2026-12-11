@@ -3,6 +3,7 @@ import {
   dateSchema,
   extractYouTubeId,
   speakerSchema,
+  themeSchema,
   videoSchema,
 } from './schema';
 
@@ -64,6 +65,42 @@ describe('schema video', () => {
       typo: true,
     });
     expect(result.success).toBe(false);
+  });
+
+  it('menerima subtema dengan slug yang valid', () => {
+    const parsed = videoSchema.parse({
+      title: 'Tafsir Adh-Dhuha',
+      youtube: 'abcdefghijk',
+      subtopic: 'adh-dhuha',
+    });
+    expect(parsed.subtopic).toBe('adh-dhuha');
+  });
+
+  it('menolak subtema dengan slug tidak valid', () => {
+    const result = videoSchema.safeParse({
+      title: 'Tafsir Adh-Dhuha',
+      youtube: 'abcdefghijk',
+      subtopic: 'Adh Dhuha',
+    });
+    expect(result.success).toBe(false);
+  });
+});
+
+describe('schema tema', () => {
+  it('menerima daftar subtema', () => {
+    const parsed = themeSchema.parse({
+      name: 'Tafsir',
+      subtopics: {
+        'adh-dhuha': { name: 'Surah Adh-Dhuha', order: 10 },
+      },
+    });
+
+    expect(parsed.subtopics['adh-dhuha']?.name).toBe('Surah Adh-Dhuha');
+  });
+
+  it('memberi daftar subtema kosong secara default', () => {
+    const parsed = themeSchema.parse({ name: 'Fikih' });
+    expect(parsed.subtopics).toEqual({});
   });
 });
 

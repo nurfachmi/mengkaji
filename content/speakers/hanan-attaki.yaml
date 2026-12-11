@@ -10,6 +10,7 @@ themes:
   keluarga:
     - title: "Bagaimana Mendidik Anak Secara Islam"
       youtube: https://www.youtube.com/watch?v=gTGGYzQV-bw
+      subtopic: parenting
       date: 2025-04-28
       duration: "52:57"
       description: >-
@@ -20,6 +21,7 @@ themes:
 
     - title: "Muhasabah Diri: Duhai Ayah dan Ibu"
       youtube: https://www.youtube.com/watch?v=CPbf_8UItOg
+      subtopic: birrul-walidain
       date: 2021-08-07
       duration: "1:14:49"
       description: >-
@@ -30,6 +32,7 @@ themes:
   sirah:
     - title: "Membaca Sejarah dengan Hati"
       youtube: https://www.youtube.com/watch?v=RkEPN_aprbI
+      subtopic: sejarah-peradaban
       date: 2020-04-04
       duration: "22:55"
       description: >-

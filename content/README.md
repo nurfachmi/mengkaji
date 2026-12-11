@@ -25,12 +25,41 @@ menambah penceramah atau video.
 File yang diawali garis bawah (`_`) tidak ikut diproses, jadi template aman
 dibiarkan di folder ini.
 
+## Subtema (opsional)
+
+Subtema berguna kalau satu tema punya beberapa kajian yang masih satu topik,
+misalnya `tafsir` → `adh-dhuha`, atau `keluarga` → `parenting`.
+
+1. Daftarkan subtema di `content/themes.yaml`:
+
+   ```yaml
+   tafsir:
+     name: Tafsir Al-Qur'an
+     subtopics:
+       adh-dhuha:
+         name: Surah Adh-Dhuha
+         order: 10
+   ```
+
+2. Tambahkan kolom `subtopic` pada video:
+
+   ```yaml
+   - title: "Tafsir Surah Adh-Dhuha"
+     youtube: https://youtu.be/...
+     subtopic: adh-dhuha
+   ```
+
+Video yang tidak diberi subtema tetap tampil di bagian **Lainnya** pada
+halaman tema. Subtema saat ini menjadi pengelompokan dan anchor di halaman
+tema, belum menjadi halaman URL terpisah.
+
 ## Aturan singkat
 
 - Nama file: huruf kecil, angka, dan tanda hubung. Contoh:
   `ustadzah-halimah-alaydrus.yaml`.
 - Satu video hanya boleh muncul sekali di seluruh situs. Pilih satu tema
   utama; topik tambahan bisa ditulis di `tags`.
+- `subtopic` harus terdaftar di bawah tema yang sama pada `themes.yaml`.
 - Link YouTube harus berupa video, bukan playlist atau channel.
 - Video tidak diunggah ulang. Situs hanya menyematkan video dari YouTube.
 - Tanggal memakai `YYYY-MM-DD`, durasi memakai `MM:SS` atau `HH:MM:SS`.

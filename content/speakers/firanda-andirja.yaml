@@ -10,6 +10,7 @@ themes:
   akhlak:
     - title: "Akhlak Mulia: Ciri Wanita Sholehah yang Jarang Diperhatikan"
       youtube: https://www.youtube.com/watch?v=mrlhsPIawYU
+      subtopic: muslimah
       date: 2019-06-25
       duration: "8:26"
       description: >-
@@ -19,6 +20,7 @@ themes:
 
     - title: "Hadis Akhlak #11: Adab terhadap Pembantu dan Karyawan"
       youtube: https://www.youtube.com/watch?v=eIb2VULrqpE
+      subtopic: adab-harian
       date: 2021-09-02
       duration: "50:07"
       description: >-
@@ -28,6 +30,7 @@ themes:
 
     - title: "Urgensi Akhlak Mulia"
       youtube: https://www.youtube.com/watch?v=8RZ1yFI1aa8
+      subtopic: penyucian-hati
       date: 2017-02-19
       duration: "1:24:02"
       description: >-
@@ -38,6 +41,7 @@ themes:
   hadis:
     - title: "Kitab Al-Adab Al-Mufrad #1: Muqaddimah"
       youtube: https://www.youtube.com/watch?v=e5sOPv0mhIU
+      subtopic: adab-mufrad
       date: 2022-11-17
       duration: "47:38"
       description: >-

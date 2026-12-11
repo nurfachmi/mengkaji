@@ -58,6 +58,7 @@ themes:
   tauhid:
     - title: "Judul kajian yang jelas dan tidak berlebihan"
       youtube: https://youtu.be/XXXXXXXXXXX
+      # subtopic: nama-subtema   # opsional, harus terdaftar di content/themes.yaml
       date: 2025-03-17
       duration: "1:12:40"
       description: >-

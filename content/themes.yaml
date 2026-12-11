@@ -6,11 +6,27 @@
 #
 # `order` menentukan urutan tampil (kecil di atas).
 # `description` opsional, tampil di halaman daftar tema.
+# `subtopics` opsional, untuk mengelompokkan video dalam satu tema.
+# Setiap video yang memakai subtema harus menuliskan slug-nya di kolom
+# `subtopic` pada file penceramah.
 
 tauhid:
   name: Tauhid & Aqidah
   order: 10
   description: Mengenal Allah, nama dan sifat-Nya, serta dasar-dasar keimanan.
+  subtopics:
+    mengenal-allah:
+      name: Mengenal Allah
+      order: 10
+      description: Nama, sifat, dan bukti-bukti keesaan Allah.
+    tauhid-keluarga:
+      name: Tauhid dalam Keluarga
+      order: 20
+      description: Menanamkan tauhid pada anak dan rumah tangga.
+    tawakal:
+      name: Tawakal & Ketergantungan kepada Allah
+      order: 30
+      description: Bersandar kepada Allah saat menghadapi kesulitan.
 
 fikih:
   name: Fikih
@@ -21,26 +37,79 @@ tafsir:
   name: Tafsir Al-Qur'an
   order: 30
   description: Memahami makna ayat, asbabun nuzul, dan pelajaran dari Al-Qur'an.
+  subtopics:
+    adh-dhuha:
+      name: Surah Adh-Dhuha
+      order: 10
+      description: Makna, konteks, dan hikmah Surah Adh-Dhuha.
+    al-fatihah:
+      name: Surah Al-Fatihah
+      order: 20
+      description: Tafsir surah yang selalu dibaca dalam shalat.
+    al-alaq:
+      name: Surah Al-'Alaq
+      order: 30
+      description: Wahyu pertama dan pesan pentingnya bagi pencari ilmu.
 
 hadis:
   name: Hadis
   order: 40
   description: Kajian hadis, sanad, dan pemahaman para ulama.
+  subtopics:
+    arbain:
+      name: Hadis Arbain
+      order: 10
+      description: Hadis-hadis pokok yang menjadi landasan beragama.
+    adab-mufrad:
+      name: Al-Adab Al-Mufrad
+      order: 20
+      description: Kajian adab dari kitab Imam Al-Bukhari.
 
 akhlak:
   name: Akhlak & Adab
   order: 50
   description: Membina karakter, adab sehari-hari, dan penyucian hati.
+  subtopics:
+    muslimah:
+      name: Akhlak Muslimah
+      order: 10
+      description: Pembinaan hati, akhlak, dan peran perempuan muslimah.
+    adab-harian:
+      name: Adab Harian
+      order: 20
+      description: Adab makan, bermuamalah, dan memperlakukan orang lain.
+    penyucian-hati:
+      name: Penyucian Hati
+      order: 30
+      description: Memperbaiki akhlak dan membersihkan hati.
 
 sirah:
   name: Sirah & Sejarah
   order: 60
   description: Perjalanan Nabi Muhammad ﷺ dan sejarah peradaban Islam.
+  subtopics:
+    sejarah-peradaban:
+      name: Sejarah Peradaban
+      order: 10
+      description: Pelajaran dari sejarah umat dan peradaban Islam.
+    pendidikan-rasulullah:
+      name: Pendidikan Rasulullah
+      order: 20
+      description: Metode Nabi ﷺ mendidik generasi.
 
 keluarga:
   name: Keluarga & Parenting
   order: 70
   description: Membangun rumah tangga dan mendidik anak menurut tuntunan Islam.
+  subtopics:
+    parenting:
+      name: Parenting Nabawiyah
+      order: 10
+      description: Mendidik anak dengan teladan keluarga Nabi dan para nabi.
+    birrul-walidain:
+      name: Birrul Walidain
+      order: 20
+      description: Berbakti dan menghormati orang tua.
 
 dakwah:
   name: Dakwah & Pendidikan

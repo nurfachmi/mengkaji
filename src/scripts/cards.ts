@@ -23,6 +23,10 @@ export interface ClientVideo {
     slug: string;
     path: string;
   };
+  subtopic?: {
+    name: string;
+    slug: string;
+  } | null;
 }
 
 export interface CatalogPayload {
