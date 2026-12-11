@@ -49,9 +49,6 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Mengaktifkan Pages otomatis kalau belum diaktifkan di pengaturan repo.
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
